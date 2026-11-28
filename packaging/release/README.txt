@@ -1,4 +1,4 @@
-Elden Ring Native PostFX 1.0.0
+Elden Ring Native PostFX 1.0.1
 Author: Luna(a492219408) | License: GPL-3.0-only
 
 REQUIREMENTS
@@ -49,7 +49,7 @@ guaranteed. No performance improvement is claimed.
 
 SOURCE AND LICENSES
 BUILD_INFO.json identifies the exact source commit and matching source ZIP.
-The release's source archive is elden-ring-postfx-1.0.0-source.zip.
+The release's source archive is EldenRingPostFX-v1.0.1-source.zip.
 Keep LICENSE.txt, NOTICE.txt, THIRD_PARTY_NOTICES.txt and the Rust copyright
 notice with redistributions, and provide corresponding source as required.
 Runtime installation does not require downloading the source archive.

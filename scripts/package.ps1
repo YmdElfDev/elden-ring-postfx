@@ -3,7 +3,5 @@
 param()
 $ErrorActionPreference = 'Stop'
 $script = Join-Path (Split-Path $PSScriptRoot -Parent) 'tools\release.py'
-if (Get-Command mise -ErrorAction SilentlyContinue) {
-    & mise @('exec','--','python',$script,'pack')
-} else { & python $script pack }
+& python $script pack
 if ($LASTEXITCODE -ne 0) { throw 'Release packaging failed' }

@@ -1,4 +1,4 @@
-Elden Ring Native PostFX 1.0.0
+Elden Ring Native PostFX 1.0.1
 作者：Luna(a492219408) | 许可：GPL-3.0-only
 
 运行要求
@@ -45,5 +45,5 @@ initializer = { function = "elden_ring_postfx_init" }
 
 源码与许可
 BUILD_INFO.json 记录准确源码提交；对应源码包为
-elden-ring-postfx-1.0.0-source.zip。安装使用不需要下载源码。
+EldenRingPostFX-v1.0.1-source.zip。安装使用不需要下载源码。
 再分发时保留完整许可、NOTICE、第三方和 Rust 版权声明，并按许可提供对应源码。

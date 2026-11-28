@@ -54,8 +54,10 @@ impl<'a> Reader<'a> {
         let limit = end.min(start.checked_add(8192).ok_or(Error::Bounds)?);
         let bytes = self.bytes(start, limit - start)?;
         let len = bytes
-            .chunks_exact(2)
-            .position(|c| c == [0, 0])
+            .as_chunks::<2>()
+            .0
+            .iter()
+            .position(|c| *c == [0, 0])
             .ok_or(Error::Layout)?
             * 2;
         Ok((&bytes[..len], start + len + 2))
@@ -65,9 +67,11 @@ impl<'a> Reader<'a> {
 fn ascii_eq(wide: &[u8], name: &str) -> bool {
     wide.len() == name.len() * 2
         && wide
-            .chunks_exact(2)
+            .as_chunks::<2>()
+            .0
+            .iter()
             .zip(name.bytes())
-            .all(|(w, b)| w == [b, 0])
+            .all(|(w, b)| *w == [b, 0])
 }
 
 fn within(start: usize, length: usize, range: &Range<usize>) -> Result<(), Error> {

@@ -6,6 +6,7 @@ Python 3.11+, standard library only. No private workspace or game files required
 import argparse
 import hashlib
 import json
+import os
 import re
 import shutil
 import struct
@@ -20,7 +21,7 @@ FORBIDDEN = re.compile(r"(?i)(^|/)(AGENTS\.md|\.git|local|state|evidence|publish
 
 
 def run(*args, binary=False, show=False):
-    command = ["mise", "exec", "--", *map(str, args)] if shutil.which("mise") else list(map(str, args))
+    command = list(map(str, args))
     proc = subprocess.run(command, cwd=ROOT, check=True, capture_output=not show)
     return None if show else proc.stdout if binary else proc.stdout.decode("utf-8").strip()
 
@@ -44,7 +45,9 @@ def check():
     for revision in revisions:
         for entry in run("git", "ls-tree", "-r", revision).splitlines():
             meta, path = entry.split("\t", 1)
-            if path not in allowed or meta.split()[0] not in ("100644", "100755"):
+            # The original public scripts used title case through v1.0.0.
+            historical = {"scripts/Build.ps1": "scripts/build.ps1", "scripts/Package.ps1": "scripts/package.ps1"}
+            if historical.get(path, path) not in allowed or meta.split()[0] not in ("100644", "100755"):
                 raise ValueError(f"Non-public path or special file in reachable history: {revision} {path}")
     run("git", "diff", "--check")
     return {"commit": run("git", "rev-parse", "HEAD"), "source_files": allowed, "reachable_commits_checked": len(revisions)}
@@ -111,15 +114,15 @@ def pack():
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         raise ValueError("This release script expects a stable version")
     name = f"EldenRingPostFX-{version}"
-    source_name = f"elden-ring-postfx-{version}-source"
+    source_name = f"EldenRingPostFX-v{version}-source"
     dist, package = ROOT / "dist", ROOT / "dist" / name
-    runtime, source = dist / (name + ".zip"), dist / (source_name + ".zip")
+    runtime, source = dist / f"EldenRingPostFX-v{version}-win64.zip", dist / (source_name + ".zip")
     if any(p.exists() for p in (package, runtime, source, runtime.with_suffix(".zip.sha256"), source.with_suffix(".zip.sha256"))):
         raise ValueError("Release output exists; preserve it and use a new version or a fresh checkout")
     toolchain_notice = Path(run("rustc", "--print", "sysroot")) / "share/doc/rust/COPYRIGHT-library.html"
     if toolchain_notice.read_bytes() != (ROOT / "third_party/Rust-COPYRIGHT-library.html").read_bytes():
         raise ValueError("Refresh the Rust standard library notice for the active toolchain")
-    run("pwsh", "-NoProfile", "-File", ROOT / "scripts/Build.ps1", show=True)
+    run("pwsh", "-NoProfile", "-File", ROOT / "scripts/build.ps1", show=True)
     if check()["commit"] != boundary["commit"]:
         raise ValueError("Source changed while building")
     dll = ROOT / "target" / TARGET / "release/elden_ring_postfx.dll"
@@ -141,6 +144,10 @@ def pack():
     for origin, destination in copies.items():
         shutil.copyfile(origin, package / destination)
     info = {"version": version, "source_commit": boundary["commit"], "source_tag": f"v{version}", "source_archive": source.name, "target": TARGET, "rustc": run("rustc", "--version"), "dll": binary_info}
+    if os.environ.get("VCToolsVersion"):
+        info["msvc"] = os.environ["VCToolsVersion"].strip()
+    if os.environ.get("WindowsSDKVersion"):
+        info["windows_sdk"] = os.environ["WindowsSDKVersion"].rstrip("/\\")
     (package / "BUILD_INFO.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
     verify_runtime(package)
     run("git", "archive", "--format=zip", f"--prefix={source_name}/", f"--output={source}", "HEAD")

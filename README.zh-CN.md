@@ -4,15 +4,17 @@
 
 Rust 编写的 **ModEngine3 Native DLL**，独立控制去色差、去暗角和去游戏内置锐化。无需替换游戏资源，也不需要额外着色器。
 
-**1.0.0 正式版 · Windows x64 · GPL-3.0-only · Luna(a492219408)**
+**1.0.1 正式版 · Windows x64 · GPL-3.0-only · Luna(a492219408)**
 
 正式版保留 `0.1.0-preview-2b1f244` 的效果处理与挂钩逻辑，完善版本标识、打包、文档和许可。维护者已在 **App Ver. 1.17.1 / Regulation Ver. 1.17.1** 运行预览版，暂未发现问题；提供的日志显示三项修改均有实际处理记录，没有解析拒绝或捕获到的 panic。这不代表全地图或所有 MOD 组合已验证。
+
+[Nexus Mods](https://www.nexusmods.com/eldenring/mods/11147) · [GitHub Releases](https://github.com/YmdElfDev/elden-ring-postfx/releases)
 
 ## 安装与配置
 
 需要 Windows x64、游戏和支持提前加载及具名初始化函数的 [ModEngine3](https://github.com/garyttierney/me3)。
 
-1. 将 `EldenRingPostFX-1.0.0.zip` 解压到可写目录，保留文件结构。
+1. 将 `EldenRingPostFX-v1.0.1-win64.zip` 解压到可写目录，保留文件结构。
 2. 如安装过原 **No Chromatic Aberration no Vignette no Sharpening** 资源 MOD，关闭其全部五种变体。
 3. 用 ModEngine3 打开包内 `EldenRingPostFX.me3` 并启动游戏。示例配置使用离线模式。
 4. 默认移除三项效果。修改 `natives/EldenRingPostFX.ini` 后，完全退出并重新启动游戏。
@@ -55,6 +57,7 @@ initializer = { function = "elden_ring_postfx_init" }
 | 1.17.1 / 1.17.1 | 用户对预览版的运行反馈与日志；EXE 和资源回归检查 |
 | 1.17 / 1.17 | 用户固定机位的三项效果截图；EXE 和资源检查 |
 | 1.16.2 / 1.16.1 | 离线 EXE 和资源检查，尚无 DLL 实机验证 |
+| 1.17.2 / 1.17.3 | 已有可执行文件与绘图参数的离线验证，实机画面对照待补 |
 | 后续版本 | 结构保持兼容时可继续定位，不承诺未知版本可用 |
 
 分析样本来自有 DLC 版。全地图、全部天气与时间、DLC 区域、无 DLC 安装和各类 MOD 组合尚未全面实测。展示用截图来自 1.17，不是 1.17.1。不作性能提升承诺。
@@ -87,10 +90,10 @@ initializer = { function = "elden_ring_postfx_init" }
 
 ## 构建与打包
 
-Windows 环境需要 Rust 1.96 或更新版本、`x86_64-pc-windows-msvc` 目标和 Visual Studio C++ 构建工具。无第三方 Rust crate，不依赖私有仓库或游戏样本。
+Windows 环境需要 固定的 Rust 1.100.1 工具链、`x86_64-pc-windows-msvc` 目标和 Visual Studio C++ 构建工具。无第三方 Rust crate，不依赖私有仓库或游戏样本。
 
 ```powershell
-mise exec -- pwsh -NoProfile -File scripts/Build.ps1
+mise exec -- pwsh -NoProfile -File scripts/build.ps1
 ```
 
 没有 mise 时直接用 PowerShell 执行脚本。脚本进行格式、Clippy、自动测试和 release 构建。DLL 位于 `target/x86_64-pc-windows-msvc/release/elden_ring_postfx.dll`。源码 ZIP 解压后不需要 Git 或私有目录即可构建。
@@ -98,7 +101,7 @@ mise exec -- pwsh -NoProfile -File scripts/Build.ps1
 打包另需干净的 Git 工作区、Git、PowerShell 7 和 Python 3.11+：
 
 ```powershell
-mise exec -- pwsh -NoProfile -File scripts/Package.ps1
+mise exec -- pwsh -NoProfile -File scripts/package.ps1
 ```
 
 打包会重新构建，检查公开文件白名单与全部可达历史、DLL 导入/导出和 ME3 配置，再生成运行包、对应源码包及 SHA-256 文件。已有制品不会覆盖。`BUILD_INFO.json` 记录源码提交和编译器。更换 Rust 工具链后分发时，应同步更新 `third_party/Rust-COPYRIGHT-library.html`。

@@ -169,7 +169,7 @@ impl Image {
             return Err("invalid PE exception directory".into());
         }
         let mut functions = Vec::new();
-        for entry in exceptions.chunks_exact(12) {
+        for entry in exceptions.as_chunks::<12>().0 {
             let start = u32_at(entry, 0)?;
             let end = u32_at(entry, 4)?;
             if start <= call && call + 51 <= end {

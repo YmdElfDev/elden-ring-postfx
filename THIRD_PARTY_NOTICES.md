@@ -4,7 +4,7 @@ Original EldenRingPostFX code: Copyright (C) 2026 Luna(a492219408), **GPL-3.0-on
 
 ## Components present in the binary
 
-The DLL links Rust standard library components. Their licenses, copyright holders and bundled component notices are reproduced in `third_party/Rust-COPYRIGHT-library.html` (source) / `Rust-COPYRIGHT-library.html` (runtime package), copied from the Rust 1.96.0 toolchain used for the release. Preserve that file when redistributing. The project has no third-party Cargo dependencies. Windows system libraries are imported from the operating system and are not bundled.
+The DLL links Rust standard library components. Their licenses, copyright holders and bundled component notices are reproduced in `third_party/Rust-COPYRIGHT-library.html` (source) / `Rust-COPYRIGHT-library.html` (runtime package), copied from the Rust 1.100.1 toolchain used for the release. Preserve that file when redistributing. The project has no third-party Cargo dependencies. Windows system libraries are imported from the operating system and are not bundled.
 
 ## References and thanks
 

@@ -4,15 +4,17 @@
 
 A configurable **ModEngine3 Native DLL** that removes Elden Ring's chromatic aberration, vignette and built-in sharpening. Each effect has an independent switch. No replacement game resources or extra shaders are needed.
 
-**Version 1.0.0 · Windows x64 · GPL-3.0-only · Luna(a492219408)**
+**Version 1.0.1 · Windows x64 · GPL-3.0-only · Luna(a492219408)**
 
-The effect and hook implementation is unchanged from the tested `0.1.0-preview-2b1f244`. This first stable release adds release packaging, documentation and license notices. The maintainer tested the preview on **App Ver. 1.17.1 / Regulation Ver. 1.17.1** and reported no issues; the supplied log confirms all three overrides were exercised without parser rejections or caught panics. This does not establish coverage of every area or mod combination.
+The release packages all three effects with an offline ME3 profile.
+
+[Nexus Mods](https://www.nexusmods.com/eldenring/mods/11147) · [GitHub Releases](https://github.com/YmdElfDev/elden-ring-postfx/releases)
 
 ## Install
 
 Requires Elden Ring, Windows x64 and [ModEngine3](https://github.com/garyttierney/me3) with early native loading and named initializer support.
 
-1. Extract `EldenRingPostFX-1.0.0.zip` into a writable folder and keep its structure.
+1. Extract `EldenRingPostFX-v1.0.1-win64.zip` into a writable folder and keep its structure.
 2. Disable all variants of the old **No Chromatic Aberration no Vignette no Sharpening** resource mod if installed.
 3. Open the included `EldenRingPostFX.me3` with ModEngine3 and launch the game. The supplied profile uses offline mode.
 4. All three effects are disabled by default. Edit `natives/EldenRingPostFX.ini` to choose your settings, then fully exit and restart the game.
@@ -55,6 +57,7 @@ To uninstall, exit the game and remove or disable this native entry. Hot loading
 | 1.17.1 / 1.17.1 | Maintainer gameplay report and runtime log from the preview; executable and resource regression checks |
 | 1.17 / 1.17 | Maintainer fixed-viewpoint comparisons of all three effects; executable and resource checks |
 | 1.16.2 / 1.16.1 | Offline executable and resource checks; no DLL gameplay validation |
+| 1.17.2 / 1.17.3 | Executable and draw parameters checked offline; in-game visual comparison pending |
 | Future versions | May work when the validated code and resource structure is preserved; not guaranteed |
 
 Samples came from installations with Shadow of the Erdtree. Gameplay coverage of every DLC area, every weather/time state, the base-game-only installation and other mod combinations has not been established. The preview screenshots come from 1.17, not 1.17.1. No performance improvement is claimed.
@@ -87,10 +90,10 @@ The old full resource packs contain an older `m61_00_0000` file. This DLL retain
 
 ## Build and package
 
-Build on Windows using Rust 1.96 or newer, the `x86_64-pc-windows-msvc` target and Visual Studio C++ build tools. There are no third-party Rust crates and no private file or game sample dependencies.
+Build on Windows using the pinned Rust 1.100.1 toolchain, the `x86_64-pc-windows-msvc` target and Visual Studio C++ build tools. There are no third-party Rust crates and no private file or game sample dependencies.
 
 ```powershell
-mise exec -- pwsh -NoProfile -File scripts/Build.ps1
+mise exec -- pwsh -NoProfile -File scripts/build.ps1
 ```
 
 The script runs formatting, Clippy, tests and the release build. Without mise, run the script with PowerShell directly. The DLL is `target/x86_64-pc-windows-msvc/release/elden_ring_postfx.dll`. The source ZIP can be built without Git or the private repository.
@@ -98,7 +101,7 @@ The script runs formatting, Clippy, tests and the release build. Without mise, r
 To package a release, use a clean Git checkout, Git, PowerShell 7 and Python 3.11+:
 
 ```powershell
-mise exec -- pwsh -NoProfile -File scripts/Package.ps1
+mise exec -- pwsh -NoProfile -File scripts/package.ps1
 ```
 
 Packaging rebuilds the DLL, checks the public file allowlist and reachable Git history, verifies imports/exports and the profile, then writes runtime/source ZIPs with SHA-256 files under `dist`. Existing release outputs are preserved. `BUILD_INFO.json` records the exact source commit and compiler. If rebuilding with another Rust toolchain, refresh its bundled `third_party/Rust-COPYRIGHT-library.html` before distribution.

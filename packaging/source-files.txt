@@ -1,5 +1,7 @@
 .cargo/config.toml
 .gitattributes
+.github/workflows/ci.yml
+.github/workflows/release.yml
 .gitignore
 Cargo.lock
 Cargo.toml
@@ -14,8 +16,10 @@ assets/EldenRingPostFX.me3
 packaging/release/README.txt
 packaging/release/README.zh-CN.txt
 packaging/source-files.txt
-scripts/Build.ps1
-scripts/Package.ps1
+rust-toolchain.toml
+scripts/build.ps1
+scripts/package.ps1
+scripts/verify-archives.py
 src/bin/postfx-audit.rs
 src/config.rs
 src/gparam.rs
