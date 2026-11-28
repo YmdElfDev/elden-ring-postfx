@@ -42,6 +42,8 @@ For reports, preserve the log and include game/regulation versions, your INI
 and other active mods.
 
 VALIDATION
+
+App 1.17.2 / Calibrations 1.17.3 passed the offline executable test. The prior resource audit matched all 448 draw-parameter files. In-game visual confirmation on this version is pending.
 The same effect/hook logic was tested by the maintainer in preview 0.1.0 on
 1.17 and 1.17.1. The formal binary has been rebuilt. See RELEASE_NOTES.txt for
 the exact scope. Future versions, all regions and mod combinations are not

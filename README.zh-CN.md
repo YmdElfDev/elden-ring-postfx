@@ -90,7 +90,7 @@ initializer = { function = "elden_ring_postfx_init" }
 
 ## 构建与打包
 
-Windows 环境需要 固定的 Rust 1.100.1 工具链、`x86_64-pc-windows-msvc` 目标和 Visual Studio C++ 构建工具。无第三方 Rust crate，不依赖私有仓库或游戏样本。
+Windows 环境需要固定的 Rust 1.100.1 工具链、`x86_64-pc-windows-msvc` 目标和 Visual Studio C++ 构建工具。无第三方 Rust crate，不依赖私有仓库或游戏样本。
 
 ```powershell
 mise exec -- pwsh -NoProfile -File scripts/build.ps1
