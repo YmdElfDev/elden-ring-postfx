@@ -14,6 +14,8 @@ Rust 编写的 **ModEngine3 Native DLL**，独立控制去色差、去暗角和�
 
 需要 Windows x64、游戏和支持提前加载及具名初始化函数的 [ModEngine3](https://github.com/garyttierney/me3)。
 
+玩家包解压后，从 `EldenRingPostFX/` 打开 `EldenRingPostFX.me3`。根目录的 `README.txt` 是快速说明，配置在 `natives/EldenRingPostFX.ini`，完整说明在 `docs/`，许可在 `licenses/`。
+
 1. 将 `EldenRingPostFX-v1.0.1-win64.zip` 解压到可写目录，保留文件结构。
 2. 如安装过原 **No Chromatic Aberration no Vignette no Sharpening** 资源 MOD，关闭其全部五种变体。
 3. 用 ModEngine3 打开包内 `EldenRingPostFX.me3` 并启动游戏。示例配置使用离线模式。
@@ -31,7 +33,7 @@ observe_only = false
 
 `observe_only = true` 为诊断模式：统计将修改的非零记录，不写入 GPARAM，但仍安装导入挂钩。
 
-无需 Nuxe、WitchyBND、Oodle 或 Ghidra；它们只用于开发研究。CRT 静态链接，无需额外安装 Visual C++ 运行库。
+无需 Nuxe、WitchyBND、Oodle 或 Ghidra；它们只用于开发研究。
 
 ## 合并到已有 ME3 配置
 
@@ -104,7 +106,7 @@ mise exec -- pwsh -NoProfile -File scripts/build.ps1
 mise exec -- pwsh -NoProfile -File scripts/package.ps1
 ```
 
-打包会重新构建，检查公开文件白名单与全部可达历史、DLL 导入/导出和 ME3 配置，再生成运行包、对应源码包及 SHA-256 文件。已有制品不会覆盖。`BUILD_INFO.json` 记录源码提交和编译器。更换 Rust 工具链后分发时，应同步更新 `third_party/Rust-COPYRIGHT-library.html`。
+打包会重新构建，检查公开文件白名单与全部可达历史、DLL 导入/导出和 ME3 配置，再生成运行包、对应源码包及 SHA-256 文件。已有制品不会覆盖。`docs/BUILD_INFO.json` 记录源码提交和编译器。更换 Rust 工具链后分发时，应同步更新 `third_party/Rust-COPYRIGHT-library.html`。
 
 默认测试只用人工样本，包含 Windows CALL/跳转页/回调执行测试。可选离线工具 `postfx-audit` 支持 `pe`、`patch` 和 `patch-dir`；掩码为色差=1、暗角=2、锐化=4，只读自备样本，输出必须为新路径。设置 `POSTFX_TEST_EXE` 后可运行 `cargo test --test local_pe -- --ignored --nocapture` 做 EXE 定位及突变拒绝测试。游戏样本不随源码发布。
 

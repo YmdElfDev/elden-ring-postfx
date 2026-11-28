@@ -13,6 +13,7 @@ README.zh-CN.md
 RELEASE_NOTES.md
 THIRD_PARTY_NOTICES.md
 packaging/EldenRingPostFX.me3
+packaging/release/QUICKSTART.txt
 packaging/release/README.txt
 packaging/release/README.zh-CN.txt
 packaging/source-files.txt

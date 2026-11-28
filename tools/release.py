@@ -91,7 +91,20 @@ def inspect_dll(path):
 
 
 def verify_runtime(package):
-    expected = {"natives/EldenRingPostFX.dll", "natives/EldenRingPostFX.ini", "EldenRingPostFX.me3", "README.txt", "README.zh-CN.txt", "LICENSE.txt", "NOTICE.txt", "THIRD_PARTY_NOTICES.txt", "Rust-COPYRIGHT-library.html", "RELEASE_NOTES.txt", "BUILD_INFO.json"}
+    expected = {
+        "EldenRingPostFX.me3",
+        "README.txt",
+        "docs/BUILD_INFO.json",
+        "docs/README.txt",
+        "docs/README.zh-CN.txt",
+        "docs/RELEASE_NOTES.md",
+        "licenses/LICENSE",
+        "licenses/NOTICE",
+        "licenses/Rust-COPYRIGHT-library.html",
+        "licenses/THIRD_PARTY_NOTICES.md",
+        "natives/EldenRingPostFX.dll",
+        "natives/EldenRingPostFX.ini",
+    }
     actual = {p.relative_to(package).as_posix() for p in package.rglob("*") if p.is_file()}
     if actual != expected:
         raise ValueError(f"Unexpected runtime contents: {sorted(actual ^ expected)}")
@@ -103,7 +116,7 @@ def verify_runtime(package):
     if native["path"] != "natives/EldenRingPostFX.dll" or native["enabled"] is not True or native["optional"] is not False or native["load_early"] is not True or native["initializer"] != {"function": "elden_ring_postfx_init"}:
         raise ValueError("Invalid native initializer configuration")
     result = inspect_dll(package / "natives/EldenRingPostFX.dll")
-    info = json.loads((package / "BUILD_INFO.json").read_text(encoding="utf-8"))
+    info = json.loads((package / "docs/BUILD_INFO.json").read_text(encoding="utf-8"))
     if info["dll"]["sha256"] != result["sha256"]:
         raise ValueError("DLL differs from build manifest")
     return result
@@ -118,7 +131,7 @@ def pack():
     version = tomllib.loads((ROOT / "Cargo.toml").read_text(encoding="utf-8"))["package"]["version"]
     if not re.fullmatch(r"\d+\.\d+\.\d+", version):
         raise ValueError("This release script expects a stable version")
-    name = f"EldenRingPostFX-{version}"
+    name = "EldenRingPostFX"
     source_name = f"EldenRingPostFX-v{version}-source"
     dist, package = ROOT / "dist", ROOT / "dist" / name
     runtime, source = dist / f"EldenRingPostFX-v{version}-win64.zip", dist / (source_name + ".zip")
@@ -137,23 +150,27 @@ def pack():
     (package / "natives").mkdir(parents=True)
     copies = {
         dll: "natives/EldenRingPostFX.dll",
-        ROOT / "EldenRingPostFX.ini": "natives/EldenRingPostFX.ini",
         ROOT / "packaging/EldenRingPostFX.me3": "EldenRingPostFX.me3",
-        ROOT / "packaging/release/README.txt": "README.txt",
-        ROOT / "packaging/release/README.zh-CN.txt": "README.zh-CN.txt",
-        ROOT / "LICENSE": "LICENSE.txt", ROOT / "NOTICE": "NOTICE.txt",
-        ROOT / "THIRD_PARTY_NOTICES.md": "THIRD_PARTY_NOTICES.txt",
-        ROOT / "third_party/Rust-COPYRIGHT-library.html": "Rust-COPYRIGHT-library.html",
-        ROOT / "RELEASE_NOTES.md": "RELEASE_NOTES.txt",
+        ROOT / "packaging/release/QUICKSTART.txt": "README.txt",
+        ROOT / "EldenRingPostFX.ini": "natives/EldenRingPostFX.ini",
+        ROOT / "packaging/release/README.txt": "docs/README.txt",
+        ROOT / "packaging/release/README.zh-CN.txt": "docs/README.zh-CN.txt",
+        ROOT / "RELEASE_NOTES.md": "docs/RELEASE_NOTES.md",
+        ROOT / "LICENSE": "licenses/LICENSE",
+        ROOT / "NOTICE": "licenses/NOTICE",
+        ROOT / "third_party/Rust-COPYRIGHT-library.html": "licenses/Rust-COPYRIGHT-library.html",
+        ROOT / "THIRD_PARTY_NOTICES.md": "licenses/THIRD_PARTY_NOTICES.md",
     }
     for origin, destination in copies.items():
-        shutil.copyfile(origin, package / destination)
+        target = package / destination
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(origin, target)
     info = {"version": version, "source_commit": boundary["commit"], "source_tag": f"v{version}", "source_archive": source.name, "target": TARGET, "rustc": run("rustc", "--version"), "dll": binary_info}
     if os.environ.get("VCToolsVersion"):
         info["msvc"] = os.environ["VCToolsVersion"].strip()
     if os.environ.get("WindowsSDKVersion"):
         info["windows_sdk"] = os.environ["WindowsSDKVersion"].rstrip("/\\")
-    (package / "BUILD_INFO.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
+    (package / "docs/BUILD_INFO.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
     verify_runtime(package)
     run("git", "archive", "--format=zip", f"--prefix={source_name}/", f"--output={source}", "HEAD")
     with zipfile.ZipFile(source) as archive:
@@ -166,6 +183,7 @@ def pack():
                 archive.write(path, name + "/" + path.relative_to(package).as_posix())
     for path in (runtime, source):
         write_hash(path)
+    run("python", ROOT / "scripts/verify-archives.py", show=True)
     check()
     print(json.dumps({"runtime": str(runtime), "source": str(source), "build": info, "boundary": {k:v for k,v in boundary.items() if k != "source_files"}}, indent=2))
 

@@ -4,7 +4,6 @@ Author: Luna(a492219408) | License: GPL-3.0-only
 REQUIREMENTS
 Windows x64, Elden Ring, and ModEngine3 with early native loading and named
 initializers. ModEngine3: https://github.com/garyttierney/me3
-No replacement resources, shaders or extra Visual C++ runtime are required.
 
 INSTALL
 1. Extract the complete archive to a writable folder; keep the file structure.
@@ -45,13 +44,13 @@ VALIDATION
 
 App 1.17.2 / Calibrations 1.17.3 passed the offline executable test. The prior resource audit matched all 448 draw-parameter files. In-game visual confirmation on this version is pending.
 The same effect/hook logic was tested by the maintainer in preview 0.1.0 on
-1.17 and 1.17.1. The formal binary has been rebuilt. See RELEASE_NOTES.txt for
+1.17 and 1.17.1. The formal binary has been rebuilt. See docs/RELEASE_NOTES.md for
 the exact scope. Future versions, all regions and mod combinations are not
 guaranteed. No performance improvement is claimed.
 
 SOURCE AND LICENSES
-BUILD_INFO.json identifies the exact source commit and matching source ZIP.
+docs/BUILD_INFO.json identifies the exact source commit and matching source ZIP.
 The release's source archive is EldenRingPostFX-v1.0.1-source.zip.
-Keep LICENSE.txt, NOTICE.txt, THIRD_PARTY_NOTICES.txt and the Rust copyright
+Keep licenses/LICENSE, licenses/NOTICE, licenses/THIRD_PARTY_NOTICES.md and the Rust copyright
 notice with redistributions, and provide corresponding source as required.
 Runtime installation does not require downloading the source archive.

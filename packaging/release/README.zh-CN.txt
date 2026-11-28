@@ -4,7 +4,6 @@ Elden Ring Native PostFX 1.0.1
 运行要求
 Windows x64、艾尔登法环和支持提前加载及具名 initializer 的 ModEngine3。
 ModEngine3：https://github.com/garyttierney/me3
-无需替换资源、额外着色器或额外 Visual C++ 运行库。
 
 安装
 1. 完整解压到可写目录，保留文件结构。
@@ -42,10 +41,10 @@ initializer = { function = "elden_ring_postfx_init" }
 
 App 1.17.2／校准 1.17.3 已通过 EXE 离线测试。已有资源审查比对的 448 份绘图参数均相同，该版本的实际画面对照待补。
 相同效果与挂钩逻辑的 0.1.0 预览版已由维护者在 1.17 和 1.17.1 使用。
-正式版重新构建，详细范围见 RELEASE_NOTES.txt。后续版本、所有区域与 MOD
+正式版重新构建，详细范围见 docs/RELEASE_NOTES.md。后续版本、所有区域与 MOD
 组合不保证兼容；不承诺性能提升。
 
 源码与许可
-BUILD_INFO.json 记录准确源码提交；对应源码包为
+docs/BUILD_INFO.json 记录准确源码提交；对应源码包为
 EldenRingPostFX-v1.0.1-source.zip。安装使用不需要下载源码。
 再分发时保留完整许可、NOTICE、第三方和 Rust 版权声明，并按许可提供对应源码。

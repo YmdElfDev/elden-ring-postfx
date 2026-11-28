@@ -14,12 +14,14 @@ The release packages all three effects with an offline ME3 profile.
 
 Requires Elden Ring, Windows x64 and [ModEngine3](https://github.com/garyttierney/me3) with early native loading and named initializer support.
 
+In the player ZIP, open `EldenRingPostFX.me3` from the extracted `EldenRingPostFX/` folder. The quick guide is `README.txt`, settings are in `natives/EldenRingPostFX.ini`, full guides are in `docs/`, and notices are in `licenses/`.
+
 1. Extract `EldenRingPostFX-v1.0.1-win64.zip` into a writable folder and keep its structure.
 2. Disable all variants of the old **No Chromatic Aberration no Vignette no Sharpening** resource mod if installed.
 3. Open the included `EldenRingPostFX.me3` with ModEngine3 and launch the game. The supplied profile uses offline mode.
-4. All three effects are disabled by default. Edit `natives/EldenRingPostFX.ini` to choose your settings, then fully exit and restart the game.
+4. All three removals are enabled by default. Edit `natives/EldenRingPostFX.ini` to choose your settings, then fully exit and restart the game.
 
-No game files are changed on disk. Nuxe, WitchyBND, Oodle and Ghidra are development research tools, not installation or build requirements. The DLL uses the static CRT and does not require an additional Visual C++ runtime package.
+No game files are changed on disk. Nuxe, WitchyBND, Oodle and Ghidra are development research tools, not installation or build requirements.
 
 ```ini
 [postfx]
@@ -104,7 +106,7 @@ To package a release, use a clean Git checkout, Git, PowerShell 7 and Python 3.1
 mise exec -- pwsh -NoProfile -File scripts/package.ps1
 ```
 
-Packaging rebuilds the DLL, checks the public file allowlist and reachable Git history, verifies imports/exports and the profile, then writes runtime/source ZIPs with SHA-256 files under `dist`. Existing release outputs are preserved. `BUILD_INFO.json` records the exact source commit and compiler. If rebuilding with another Rust toolchain, refresh its bundled `third_party/Rust-COPYRIGHT-library.html` before distribution.
+Packaging rebuilds the DLL, checks the public file allowlist and reachable Git history, verifies imports/exports and the profile, then writes runtime/source ZIPs with SHA-256 files under `dist`. Existing release outputs are preserved. `docs/BUILD_INFO.json` records the exact source commit and compiler. If rebuilding with another Rust toolchain, refresh its bundled `third_party/Rust-COPYRIGHT-library.html` before distribution.
 
 Default tests use synthetic data, including a Windows CALL/relay execution test. The optional `postfx-audit` tool reads user-supplied files:
 
