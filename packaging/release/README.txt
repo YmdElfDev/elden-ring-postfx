@@ -42,7 +42,7 @@ and other active mods.
 
 VALIDATION
 
-App 1.17.2 / Calibrations 1.17.3 passed the offline executable test. The prior resource audit matched all 448 draw-parameter files. In-game visual confirmation on this version is pending.
+App 1.17.2 / Calibrations 1.17.3 passed the offline executable test. The prior resource audit matched all 448 draw-parameter files. In Liurnia of the Lakes on App 1.17.2 / Calibrations 1.17.3 with The Convergence 3.0.4.1, 4K screenshot comparisons confirmed removal of chromatic aberration, vignette and sharpening at the tested location.
 The same effect/hook logic was tested by the maintainer in preview 0.1.0 on
 1.17 and 1.17.1. The formal binary has been rebuilt. See docs/RELEASE_NOTES.md for
 the exact scope. Future versions, all regions and mod combinations are not

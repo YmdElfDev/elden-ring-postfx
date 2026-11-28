@@ -59,7 +59,7 @@ To uninstall, exit the game and remove or disable this native entry. Hot loading
 | 1.17.1 / 1.17.1 | Maintainer gameplay report and runtime log from the preview; executable and resource regression checks |
 | 1.17 / 1.17 | Maintainer fixed-viewpoint comparisons of all three effects; executable and resource checks |
 | 1.16.2 / 1.16.1 | Offline executable and resource checks; no DLL gameplay validation |
-| 1.17.2 / 1.17.3 | Executable and draw parameters checked offline; in-game visual comparison pending |
+| 1.17.2 / 1.17.3 | 4K comparisons in Liurnia of the Lakes with The Convergence 3.0.4.1 confirmed removal of chromatic aberration, vignette and sharpening at the tested location |
 | Future versions | May work when the validated code and resource structure is preserved; not guaranteed |
 
 Samples came from installations with Shadow of the Erdtree. Gameplay coverage of every DLC area, every weather/time state, the base-game-only installation and other mod combinations has not been established. The preview screenshots come from 1.17, not 1.17.1. No performance improvement is claimed.
