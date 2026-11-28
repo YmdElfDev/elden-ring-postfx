@@ -5,14 +5,14 @@
 .gitignore
 Cargo.lock
 Cargo.toml
+EldenRingPostFX.ini
 LICENSE
 NOTICE
 README.md
 README.zh-CN.md
 RELEASE_NOTES.md
 THIRD_PARTY_NOTICES.md
-assets/EldenRingPostFX.ini
-assets/EldenRingPostFX.me3
+packaging/EldenRingPostFX.me3
 packaging/release/README.txt
 packaging/release/README.zh-CN.txt
 packaging/source-files.txt

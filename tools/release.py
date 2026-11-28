@@ -41,12 +41,17 @@ def check():
     tracked = set(run("git", "ls-files").splitlines())
     if tracked != set(allowed):
         raise ValueError(f"Source allowlist mismatch: {sorted(tracked ^ set(allowed))}")
+    # Old public commits retain the original paths for these four files.
+    historical = {
+        "scripts/Build.ps1": "scripts/build.ps1",
+        "scripts/Package.ps1": "scripts/package.ps1",
+        "assets/EldenRingPostFX.ini": "EldenRingPostFX.ini",
+        "assets/EldenRingPostFX.me3": "packaging/EldenRingPostFX.me3",
+    }
     revisions = run("git", "rev-list", "--all", "HEAD").splitlines()
     for revision in revisions:
         for entry in run("git", "ls-tree", "-r", revision).splitlines():
             meta, path = entry.split("\t", 1)
-            # The original public scripts used title case through v1.0.0.
-            historical = {"scripts/Build.ps1": "scripts/build.ps1", "scripts/Package.ps1": "scripts/package.ps1"}
             if historical.get(path, path) not in allowed or meta.split()[0] not in ("100644", "100755"):
                 raise ValueError(f"Non-public path or special file in reachable history: {revision} {path}")
     run("git", "diff", "--check")
@@ -132,8 +137,8 @@ def pack():
     (package / "natives").mkdir(parents=True)
     copies = {
         dll: "natives/EldenRingPostFX.dll",
-        ROOT / "assets/EldenRingPostFX.ini": "natives/EldenRingPostFX.ini",
-        ROOT / "assets/EldenRingPostFX.me3": "EldenRingPostFX.me3",
+        ROOT / "EldenRingPostFX.ini": "natives/EldenRingPostFX.ini",
+        ROOT / "packaging/EldenRingPostFX.me3": "EldenRingPostFX.me3",
         ROOT / "packaging/release/README.txt": "README.txt",
         ROOT / "packaging/release/README.zh-CN.txt": "README.zh-CN.txt",
         ROOT / "LICENSE": "LICENSE.txt", ROOT / "NOTICE": "NOTICE.txt",
