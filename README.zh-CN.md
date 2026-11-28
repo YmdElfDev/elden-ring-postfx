@@ -14,7 +14,7 @@ Rust 编写的 **ModEngine3 Native DLL**，独立控制去色差、去暗角和�
 
 需要 Windows x64、游戏和支持提前加载及具名初始化函数的 [ModEngine3](https://github.com/garyttierney/me3)。
 
-玩家包解压后，从 `EldenRingPostFX/` 打开 `EldenRingPostFX.me3`。根目录的 `README.txt` 是快速说明，配置在 `natives/EldenRingPostFX.ini`，完整说明在 `docs/`，许可在 `licenses/`。
+解压后的 `EldenRingPostFX/` 内有双语快速说明 `README.txt`，完整指南在 `docs/`，许可声明在 `licenses/`。
 
 1. 将 `EldenRingPostFX-v1.0.1-win64.zip` 解压到可写目录，保留文件结构。
 2. 如安装过原 **No Chromatic Aberration no Vignette no Sharpening** 资源 MOD，关闭其全部五种变体。

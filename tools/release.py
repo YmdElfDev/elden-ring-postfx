@@ -85,6 +85,8 @@ def inspect_dll(path):
         pos += 20
     if set(exports) != {"DllMain", "elden_ring_postfx_init"}:
         raise ValueError(f"Unexpected DLL exports: {exports}")
+    if any(name.lower().startswith(("api-ms-win-crt-", "ext-ms-win-crt-")) for name in imports):
+        raise ValueError(f"Dynamic CRT imported: {imports}")
     if any(not (name.lower() in {"kernel32.dll", "ntdll.dll", "advapi32.dll", "bcryptprimitives.dll", "userenv.dll", "ws2_32.dll", "dbghelp.dll"} or name.lower().startswith(("api-ms-win-", "ext-ms-win-"))) for name in imports):
         raise ValueError(f"Unexpected runtime DLL dependency: {imports}")
     return {"bytes": len(data), "sha256": sha(data), "exports": exports, "imports": imports}

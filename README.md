@@ -14,7 +14,7 @@ The release packages all three effects with an offline ME3 profile.
 
 Requires Elden Ring, Windows x64 and [ModEngine3](https://github.com/garyttierney/me3) with early native loading and named initializer support.
 
-In the player ZIP, open `EldenRingPostFX.me3` from the extracted `EldenRingPostFX/` folder. The quick guide is `README.txt`, settings are in `natives/EldenRingPostFX.ini`, full guides are in `docs/`, and notices are in `licenses/`.
+The extracted `EldenRingPostFX/` folder contains a bilingual `README.txt`, the full guides in `docs/`, and license notices in `licenses/`.
 
 1. Extract `EldenRingPostFX-v1.0.1-win64.zip` into a writable folder and keep its structure.
 2. Disable all variants of the old **No Chromatic Aberration no Vignette no Sharpening** resource mod if installed.
